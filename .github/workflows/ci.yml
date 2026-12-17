@@ -1,0 +1,24 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test layout logic
+        run: swift test
+      - name: Build universal app
+        run: bash scripts/build-app.sh
+      - name: Upload app archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScreenShift-macOS-universal
+          path: dist/ScreenShift-macOS-universal.zip
+          if-no-files-found: error
