@@ -1,0 +1,27 @@
+name: Publish release app
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - name: Test layout logic
+        run: swift test
+      - name: Build universal app
+        run: bash scripts/build-app.sh
+      - name: Attach app to this release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" dist/ScreenShift-macOS-universal.zip --repo "$GITHUB_REPOSITORY"

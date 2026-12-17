@@ -3,6 +3,7 @@
 Проверено 17 декабря 2026 года:
 
 - `bash scripts/test-core.sh`: 15 методов, 0 ошибок. Это те же тесты, что использует XCTest в GitHub Actions; локальный runner предназначен для Command Line Tools без XCTest.
+- [GitHub Actions](https://github.com/nikulinandrej/screenshift/actions/runs/50042481168): стандартный `swift test`, universal-сборка и загрузка артефакта завершились успешно для коммита `971b11f`.
 - `bash scripts/build-app.sh`: успешная release-сборка для arm64 и x86_64, объединённый universal executable, валидный Info.plist, проверенная ad hoc подпись и ZIP.
 - `unzip -t dist/ScreenShift-macOS-universal.zip`: ошибок нет.
 - `ScreenShift --diagnose` вне песочницы: два активных экрана, поддерживаемая пара MacBook + внешний экран, обнаружено положение `left`. Команда не меняет конфигурацию.

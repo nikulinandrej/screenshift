@@ -32,6 +32,6 @@ bash scripts/build-app.sh
 
 Стандартный запуск `swift test` использует XCTest и требует выбранной полной установки Xcode. Скрипт `test-core.sh` позволяет проверить логику с Command Line Tools без XCTest.
 
-GitHub Actions выполняет тесты и сборку при push и pull request, сохраняет ZIP как артефакт. Автоматической публикации релизов нет.
+GitHub Actions выполняет тесты и сборку при push и pull request, сохраняет ZIP как артефакт. Когда владелец публикует GitHub Release, отдельный workflow проверяет код соответствующего тега, собирает приложение и добавляет ZIP к этому выпуску. Сам по себе push новый выпуск не создаёт.
 
 Проверки на реальном Mac описаны в [docs/MANUAL_TESTS.md](docs/MANUAL_TESTS.md).
